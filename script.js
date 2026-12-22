@@ -1,7 +1,7 @@
 const STUDIO_CONFIG = {
-  brandName: "Kora Digital",
+  brandName: "NexoKora",
   whatsappNumber: "593993991075",
-  email: "hola@koradigital.ec"
+  email: "hola@nexokora.com"
 };
 
 function trackLead(plan) {
@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const LEGAL_COPY = {
     privacidad: {
       title: "Política de Privacidad",
-      body: "Los datos que compartas voluntariamente por WhatsApp o correo electrónico se utilizan únicamente para responder tu consulta y elaborar propuestas comerciales. No vendemos ni cedemos tus datos a terceros. Puedes solicitar su eliminación en cualquier momento escribiendo a hola@koradigital.ec."
+      body: "Los datos que compartas voluntariamente por WhatsApp o correo electrónico se utilizan únicamente para responder tu consulta y elaborar propuestas comerciales. No vendemos ni cedemos tus datos a terceros. Puedes solicitar su eliminación en cualquier momento escribiendo a hola@nexokora.com."
     },
     terminos: {
       title: "Términos del Servicio",
