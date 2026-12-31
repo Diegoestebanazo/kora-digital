@@ -1,27 +1,30 @@
 const EVENTOS_CONFIG = {
-  whatsappNumber: "593993991075"
+  whatsappNumber: "593967303778"
 };
 
-const THEMES = {
+const COLLECTIONS = {
   boda: {
     cls: "theme-boda",
-    kicker: "INVITACIÓN EDITORIAL · BODA DEMO",
+    kicker: "BODA EDITORIAL · COLECCIÓN ATELIER",
+    names: "Mateo <em>&amp;</em> Camila",
     date: "18 · OCTUBRE · 2027",
-    names: "Camila <em>&amp;</em> Mateo",
+    seal: "M&C",
     place: "Hacienda San Rafael · 16:30"
   },
   xv: {
     cls: "theme-xv",
-    kicker: "MIS QUINCE AÑOS · ROSE NOIR DEMO",
-    date: "24 · JULIO · 2027",
+    kicker: "MIS QUINCE AÑOS · ROSE NOIR",
     names: "Valentina <em>XV</em>",
+    date: "24 · JULIO · 2027",
+    seal: "V·XV",
     place: "Salón Cristal · 19:00"
   },
   gala: {
     cls: "theme-gala",
-    kicker: "EVENTO CORPORATIVO · GALA DEMO",
-    date: "12 · NOVIEMBRE · 2027",
+    kicker: "GALA CORPORATIVA · NOIR GOLD",
     names: "Cumbre <em>Andina</em>",
+    date: "12 · NOVIEMBRE · 2027",
+    seal: "CA",
     place: "Centro de Convenciones · 18:00"
   }
 };
@@ -30,7 +33,9 @@ function trackEvent(eventName, label) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: eventName, label });
   if (typeof window.gtag === "function") window.gtag("event", eventName, { event_label: label });
-  if (typeof window.fbq === "function") window.fbq("track", eventName === "generate_lead" ? "Contact" : "ViewContent", { content_name: label });
+  if (typeof window.fbq === "function") {
+    window.fbq("track", eventName === "generate_lead" ? "Contact" : "ViewContent", { content_name: label });
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -52,87 +57,62 @@ document.addEventListener("DOMContentLoaded", () => {
       const open = menu.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
     });
-    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => menu.classList.remove("open")));
+    menu.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => {
+        menu.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      })
+    );
   }
 
-  // Selector de estilos en vivo
-  const phoneFrame = document.getElementById("phone-frame");
+  // Ocultar FAB de WhatsApp mientras el Hero esté visible
+  const hero = document.getElementById("coleccion");
+  const waFloat = document.getElementById("wa-float");
+  if (hero && waFloat && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          waFloat.classList.toggle("is-visible", !entry.isIntersecting);
+        });
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(hero);
+  } else if (waFloat) {
+    waFloat.classList.add("is-visible");
+  }
+
+  // Selector minimalista de 3 estilos en el iPhone preview
+  const screen = document.getElementById("iphone-screen");
+  const kickerEl = document.getElementById("preview-kicker");
+  const namesEl = document.getElementById("preview-names");
+  const dateEl = document.getElementById("preview-date");
+  const sealEl = document.getElementById("preview-seal");
+  const placeEl = document.getElementById("preview-place");
+
   document.querySelectorAll(".style-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.getAttribute("data-theme");
-      const t = THEMES[key];
-      if (!t || !phoneFrame) return;
-      document.querySelectorAll(".style-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      phoneFrame.className = `phone-frame ${t.cls}`;
-      document.getElementById("demo-kicker").textContent = t.kicker;
-      document.getElementById("demo-date").textContent = t.date;
-      document.getElementById("demo-names").innerHTML = t.names;
-      document.getElementById("demo-place").textContent = t.place;
+      const item = COLLECTIONS[key];
+      if (!item || !screen) return;
+
+      document.querySelectorAll(".style-btn").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+
+      screen.className = `iphone-screen ${item.cls}`;
+      if (kickerEl) kickerEl.textContent = item.kicker;
+      if (namesEl) namesEl.innerHTML = item.names;
+      if (dateEl) dateEl.textContent = item.date;
+      if (sealEl) sealEl.textContent = item.seal;
+      if (placeEl) placeEl.textContent = item.place;
       trackEvent("demo_theme_change", key);
     });
   });
 
-  // Tabs del celular interactivo
-  const switchTab = (viewName) => {
-    document.querySelectorAll(".p-tab").forEach((t) => {
-      const active = t.getAttribute("data-view") === viewName;
-      t.classList.toggle("active", active);
-      t.setAttribute("aria-selected", String(active));
-    });
-    document.querySelectorAll(".p-view").forEach((v) => {
-      v.classList.toggle("active", v.id === `view-${viewName}`);
-    });
-  };
-  document.querySelectorAll(".p-tab").forEach((tab) => {
-    tab.addEventListener("click", () => switchTab(tab.getAttribute("data-view")));
-  });
-
-  // RSVP interactivo -> Genera pase QR personalizado
-  let confirmedCount = 142;
-  let checkedCount = 86;
-  let currentGuest = "Sofía Mendoza";
-  let currentSeats = "2";
-
-  const form = document.getElementById("rsvp-form");
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nameVal = document.getElementById("guest-name").value.trim();
-      const seatsVal = document.getElementById("guest-seats").value;
-      currentGuest = nameVal || "Sofía Mendoza";
-      currentSeats = seatsVal;
-      confirmedCount += Number(seatsVal);
-      document.getElementById("pass-guest").textContent = currentGuest;
-      document.getElementById("pass-meta").textContent = `${currentSeats} ${currentSeats === "1" ? "cupo asignado" : "cupos asignados"} · Mesa 04`;
-      document.getElementById("stat-confirmed").textContent = String(confirmedCount);
-      switchTab("pase");
-      trackEvent("demo_rsvp_submit", currentSeats);
-    });
-  }
-
-  const goScanner = document.getElementById("go-scanner");
-  if (goScanner) goScanner.addEventListener("click", () => switchTab("escaner"));
-
-  // Simulador de escaneo QR en puerta
-  const scanBtn = document.getElementById("btn-run-scan");
-  const scanBox = document.getElementById("scanner-box");
-  const scanStatus = document.getElementById("scan-status");
-  if (scanBtn && scanBox && scanStatus) {
-    scanBtn.addEventListener("click", () => {
-      scanBox.classList.remove("approved");
-      scanStatus.textContent = "Validando código QR...";
-      setTimeout(() => {
-        checkedCount += Number(currentSeats);
-        scanBox.classList.add("approved");
-        scanStatus.textContent = `✓ Acceso aprobado · ${currentGuest} (${currentSeats} cupos · Mesa 04)`;
-        document.getElementById("stat-checked").textContent = String(checkedCount);
-        trackEvent("demo_qr_scan", currentGuest);
-      }, 650);
-    });
-  }
-
-  // Modal legal (Ads)
+  // Modal legal
   const modal = document.getElementById("legal-modal");
   const modalTitle = document.getElementById("modal-title");
   const modalBody = document.getElementById("modal-body");
@@ -160,5 +140,5 @@ document.addEventListener("DOMContentLoaded", () => {
   if (modalClose && modal) modalClose.addEventListener("click", () => modal.close());
 
   const yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 });

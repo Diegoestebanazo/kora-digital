@@ -7,7 +7,7 @@
   <meta name="description" content="Páginas web rápidas, automatización de WhatsApp con CRM y hosting mensual administrado para negocios en Ecuador, Latinoamérica y España. Entrega en días." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://nexokora.com/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b4332'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23faf8f5' font-family='Georgia,serif' font-size='30' font-weight='700'%3ENK%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='2'/%3E%3Ctext x='29' y='42' text-anchor='middle' fill='%23FAFAFA' font-family='system-ui,sans-serif' font-size='26' font-weight='700' letter-spacing='-1'%3ENK%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%2310B981'/%3E%3C/svg%3E" />
 
   <!-- Open Graph / Meta Ads / WhatsApp Preview -->
   <meta property="og:type" content="website" />
@@ -26,7 +26,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Schema.org: ProfessionalService + FAQPage -->
@@ -37,7 +37,7 @@
       {
         "@type": "ProfessionalService",
         "name": "NexoKora",
-        "description": "Desarrollo de páginas web, automatización de WhatsApp con CRM y hosting mensual administrado en Latinoamérica y España.",
+        "description": "Desarrollo de páginas web, automatización de WhatsApp con IA y CRM, y hosting mensual administrado en Ecuador, Latinoamérica y España.",
         "url": "https://nexokora.com/",
         "image": "https://nexokora.com/og-nexokora.jpg",
         "telephone": "+593967303778",
@@ -46,8 +46,8 @@
           "@type": "PostalAddress",
           "addressCountry": "EC"
         },
-        "areaServed": ["Ecuador", "Latinoamérica"],
-        "priceRange": "$220 - $650+"
+        "areaServed": ["Ecuador", "Latinoamérica", "España"],
+        "priceRange": "$220 - $3,000+"
       },
       {
         "@type": "FAQPage",
@@ -85,17 +85,19 @@
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a href="#" class="logo" data-brand-name>NexoKora</a>
+      <a href="#" class="logo" aria-label="NexoKora Inicio">
+        <span class="logo-mark" aria-hidden="true">NK</span>
+        <span data-brand-name>NexoKora</span>
+      </a>
       <nav class="menu" id="main-menu" aria-label="Navegación principal">
-        <a href="#trabajo">Qué resolvemos</a>
+        <a href="#arquitectura">Arquitectura</a>
         <a href="#planes">Planes</a>
         <a href="#como">Proceso</a>
         <a href="#preguntas">Preguntas</a>
-        <a href="./invitaciones/">Invitaciones QR</a>
       </nav>
       <div class="nav-actions">
-        <a href="https://wa.me/593967303778" class="pill-cta" data-plan="Header" data-wa-link="Hola, quiero conversar sobre una página web o automatización para mi negocio.">
-          WhatsApp directo
+        <a href="https://wa.me/593967303778?text=Hola%2C%20quiero%20conversar%20sobre%20una%20p%C3%A1gina%20web%20o%20automatizaci%C3%B3n%20para%20mi%20negocio." class="pill-cta" data-plan="Header" data-wa-link="Hola, quiero conversar sobre una página web o automatización para mi negocio.">
+          Diagnóstico
         </a>
         <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">&#9776;</button>
       </div>
@@ -103,180 +105,327 @@
   </header>
 
   <main>
-    <!-- HERO CON SIMULADOR INTERACTIVO EN VIVO -->
-    <section class="hero">
-      <div class="wrap hero-layout">
-        <div class="hero-left">
-          <p class="kicker">Estudio web &amp; automatización · Ecuador y Latam</p>
-          <h1>Tu negocio con web <em>rápida</em> y WhatsApp que responde en segundos.</h1>
+    <!-- HERO -->
+    <section class="hero" id="hero-section">
+      <div class="wrap">
+        <div class="hero-inner">
+          <p class="kicker">
+            <span class="status-dot" aria-hidden="true"></span>
+            Ingeniería Web &amp; WhatsApp IA · Ecuador y Latam
+          </p>
+          <h1>Webs que cargan en menos de 1s y WhatsApp que atiende <span class="hero-accent">mientras operas.</span></h1>
           <p class="lead">
-            Creamos tu página web, automatizamos tus respuestas de WhatsApp 24/7 y administramos tu servidor cada mes para que no pierdas clientes.
+            Diseñamos sitios a medida sin plantillas pesadas, automatizamos tu WhatsApp con IA conectada a agenda y CRM, y administramos tu infraestructura cada mes.
           </p>
           <div class="hero-cta-group">
-            <a href="https://wa.me/593967303778" class="btn-accent" data-plan="Hero Principal" data-wa-link="Hola, quiero agendar mi diagnóstico gratuito de 15 minutos para mi negocio.">
-              Diagnóstico gratis (15 min)
+            <a href="https://wa.me/593967303778?text=Hola%2C%20quiero%20agendar%20mi%20diagn%C3%B3stico%20gratuito%20de%2015%20minutos%20para%20mi%20negocio." class="btn-primary" data-plan="Hero Principal" data-wa-link="Hola, quiero agendar mi diagnóstico gratuito de 15 minutos para mi negocio.">
+              Agendar diagnóstico (15 min)
             </a>
-            <a href="#planes" class="btn-link">Ver planes desde $220 &rarr;</a>
+            <a href="#planes" class="btn-secondary">Ver planes desde $220 &rarr;</a>
           </div>
           <div class="trust-strip">
-            <span>✓ Garantía: rehacemos el primer diseño si no te convence</span>
-            <span>✓ Pago 50/50 · Factura electrónica</span>
-            <span>✓ Cancela el mantenimiento cuando quieras</span>
+            <span><i>&#10003;</i> Pago 50/50 · Factura electrónica</span>
+            <span><i>&#10003;</i> Sin contratos amarrados</span>
+            <span><i>&#10003;</i> Trato directo con ingeniería</span>
           </div>
         </div>
-
-        <!-- SIMULADOR INTERACTIVO: FLUJO WEB -> WHATSAPP -> CRM -->
-        <aside class="sim-card" aria-label="Simulador interactivo de captación automática">
-          <div class="sim-head">
-            <span class="sim-dot"></span>
-            <strong>Prueba cómo entra un cliente real</strong>
-            <button type="button" class="sim-replay" id="sim-replay">Simular cliente</button>
-          </div>
-          <div class="sim-chat" id="sim-chat">
-            <div class="msg msg-in show">
-              <span class="msg-meta">Cliente desde tu Web · 22:14</span>
-              Hola, vi su página en Google. ¿Qué precio tiene una cita para mañana?
-            </div>
-            <div class="msg msg-out show" id="sim-reply">
-              <span class="msg-meta">Respuesta automática · 22:14 (3 seg)</span>
-              ¡Hola! Con gusto te ayudamos. Tenemos cupos mañana a las 10:00 y 16:00. ¿Cuál prefieres reservar?
-            </div>
-          </div>
-          <div class="sim-crm" id="sim-crm">
-            <div>
-              <span class="crm-badge">Guardado en CRM</span>
-              <strong>Lead calificado · Interés alto</strong>
-              <p>Notificación enviada a tu equipo automáticamente.</p>
-            </div>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <!-- BENEFICIOS EN LENGUAJE DE NEGOCIO -->
-    <section id="trabajo" class="section border-top">
-      <div class="wrap split-intro">
-        <div>
-          <p class="kicker">Resultados, no tecnicismos</p>
-          <h2>Tres problemas que dejamos resueltos desde la primera semana.</h2>
-        </div>
-        <p class="muted-copy">
-          Dirigido por <strong>Diego Azanza</strong>, Ingeniero de Sistemas con más de 6 años desarrollando software en producción (<a href="https://diegodeap.netlify.app/" target="_blank" rel="noopener noreferrer" style="color:var(--forest);font-weight:700;">ver portafolio</a> · <a href="https://github.com/Diegoestebanazo" target="_blank" rel="noopener noreferrer" style="color:var(--forest);font-weight:700;">GitHub</a>). Tu cliente no compra código: compra confianza y rapidez al responderle.
-        </p>
-      </div>
-
-      <div class="wrap editorial-list">
-        <article class="ed-row">
-          <span class="ed-num">01</span>
-          <h3>Una web que abre al instante en celular</h3>
-          <p>Diseñada a medida para convertir visitas de Google y redes sociales en mensajes reales de WhatsApp, sin plantillas lentas que hacen cerrar la página.</p>
-        </article>
-        <article class="ed-row">
-          <span class="ed-num">02</span>
-          <h3>Atención 24/7 que no deja enfriar ventas</h3>
-          <p>Conectamos tu web y WhatsApp con flujos automáticos y CRM (n8n + Kommo) para responder en segundos, ordenar tus prospectos y avisarte cuando alguien está listo para comprar.</p>
-        </article>
-        <article class="ed-row">
-          <span class="ed-num">03</span>
-          <h3>Cero dolores de cabeza técnicos cada mes</h3>
-          <p>Nos encargamos del servidor rápido, dominio, seguridad SSL, respaldos y cambios mensuales. Si cambias precios o promos, nos escribes y lo actualizamos.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- PLANES -->
-    <section id="planes" class="section warm-band">
+    <!-- BENTO GRID ASIMÉTRICO -->
+    <section id="arquitectura" class="section border-top">
       <div class="wrap">
-        <div class="band-head">
-          <p class="kicker">Inversión clara</p>
-          <h2>Sin letras pequeñas ni contratos amarrados.</h2>
-          <p class="muted-copy">Pago inicial 50/50 para construir y publicar todo + mensualidad accesible de mantenimiento (pago anual incluye 2 meses gratis).</p>
+        <div class="section-head">
+          <p class="kicker">Arquitectura &amp; Automatización</p>
+          <h2>Infraestructura pensada para convertir visitas en citas reales.</h2>
+          <p class="muted-copy">Sin WordPress lento ni bots rígidos de menú numérico. Cada pieza responde rápido y se integra a tu operación diaria.</p>
         </div>
 
-        <div class="plans-stack">
+        <div class="bento-grid">
+          <!-- CARD 1 (7 cols): Flujo interactivo WhatsApp -> IA -> Agenda/CRM -->
+          <article class="bento-card bento-span-7">
+            <div>
+              <span class="bento-tag"><span class="status-dot" aria-hidden="true"></span> Flujo en producción · n8n + IA</span>
+              <h3>De clic en Google a cita agendada en segundos</h3>
+              <p class="bento-desc">Cada mensaje entrante se califica automáticamente, consulta horarios y registra el prospecto en tu CRM sin intervención manual.</p>
+            </div>
+
+            <div class="flow-stage" aria-label="Diagrama interactivo de automatización WhatsApp a CRM">
+              <div class="flow-toolbar">
+                <span class="flow-status"><span class="status-dot" aria-hidden="true"></span> pipeline: whatsapp-crm-v2</span>
+                <button type="button" class="flow-trigger" id="flow-run-btn">Ejecutar traza &rarr;</button>
+              </div>
+              <div class="flow-nodes">
+                <div class="flow-node is-active" data-flow-step="0">
+                  <div class="flow-node-head"><span>01 · TRIGGER</span><span class="ping">WA</span></div>
+                  <strong>WhatsApp</strong>
+                  <span>Mensaje entrante desde web o anuncio</span>
+                </div>
+                <div class="flow-arrow" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                </div>
+                <div class="flow-node" data-flow-step="1">
+                  <div class="flow-node-head"><span>02 · AGENTE</span><span class="ping">~1.8s</span></div>
+                  <strong>IA Contextual</strong>
+                  <span>Responde precios, filtro y disponibilidad</span>
+                </div>
+                <div class="flow-arrow" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                </div>
+                <div class="flow-node" data-flow-step="2">
+                  <div class="flow-node-head"><span>03 · SYNC</span><span class="ping">200 OK</span></div>
+                  <strong>Agenda / CRM</strong>
+                  <span>Cita reservada y alerta a tu equipo</span>
+                </div>
+              </div>
+              <div class="flow-log">
+                <span id="flow-log-text">Estado: esperando evento de cliente...</span>
+                <strong id="flow-log-ms">latencia 1.9s</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2 (5 cols): Métricas reales en JetBrains Mono -->
+          <article class="bento-card bento-span-5">
+            <div>
+              <span class="bento-tag">Rendimiento medible</span>
+              <h3>Números que impactan tu tasa de cierre</h3>
+            </div>
+            <div class="metrics-stack">
+              <div class="metric-row">
+                <span class="metric-val">&lt; 1<em>s</em></span>
+                <div class="metric-label">
+                  Tiempo de carga móvil
+                  <small>HTML/CSS optimizado · Lighthouse 95+</small>
+                </div>
+              </div>
+              <div class="metric-row">
+                <span class="metric-val">~2<em>s</em></span>
+                <div class="metric-label">
+                  Primera respuesta WhatsApp
+                  <small>Atención inmediata en horario pico</small>
+                </div>
+              </div>
+              <div class="metric-row">
+                <span class="metric-val">24/7</span>
+                <div class="metric-label">
+                  Sin perder tu celular
+                  <small>Tu equipo interviene cuando quiera</small>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3 (5 cols): Mini widget interactivo WhatsApp IA en vivo -->
+          <article class="bento-card bento-span-5">
+            <div>
+              <span class="bento-tag">Prueba en vivo</span>
+              <h3>Simulador WhatsApp IA</h3>
+              <p class="bento-desc">Haz clic en un mensaje real para ver cómo responde un asistente entrenado con tu negocio.</p>
+            </div>
+            <div class="wa-widget" aria-label="Simulador interactivo de conversación WhatsApp IA">
+              <div class="wa-widget-head">
+                <span class="wa-agent"><span class="status-dot" aria-hidden="true"></span> Asistente NexoKora</span>
+                <span class="wa-latency" id="wa-latency">en línea · 1.8s</span>
+              </div>
+              <div class="wa-thread" id="wa-thread">
+                <div class="wa-bubble in" id="wa-msg-in">
+                  <span class="wa-meta">Cliente · 21:42</span>
+                  Hola, vi su web en Google. ¿Tienen cupo mañana para valoración y qué precio tiene?
+                </div>
+                <div class="wa-bubble out" id="wa-msg-out">
+                  <span class="wa-meta">IA NexoKora · 21:42 (2 seg)</span>
+                  ¡Hola! La valoración cuesta $25 y mañana tenemos espacio a las 10:30 o 16:00. ¿Cuál horario te queda mejor para separarlo?
+                </div>
+              </div>
+              <div class="wa-prompts">
+                <button type="button" class="wa-prompt-btn active" data-sim="cita">Simular: Pedir cita</button>
+                <button type="button" class="wa-prompt-btn" data-sim="precio">Simular: Preguntar precio</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4 (7 cols): Comparativa arquitectura + Respaldo directo del ingeniero -->
+          <article class="bento-card bento-span-7">
+            <div>
+              <span class="bento-tag">Criterio técnico</span>
+              <h3>Sin WordPress lento, sin licencias infladas ni bots de menú 1, 2, 3</h3>
+              <p class="bento-desc">Construimos sistemas livianos que puedes mantener a costo predecible, sin depender de plugins rotos ni agencias con intermediarios.</p>
+            </div>
+
+            <div class="compare-grid">
+              <div class="compare-col">
+                <h4>Lo tradicional</h4>
+                <ul>
+                  <li>&times; Plantillas lentas que pierden 40% de visitas móviles</li>
+                  <li>&times; Bots rígidos ("marque 1 para ventas") que frustran</li>
+                  <li>&times; Licencias infladas y soporte lento por tickets</li>
+                </ul>
+              </div>
+              <div class="compare-col good">
+                <h4>Enfoque NexoKora</h4>
+                <ul>
+                  <li>&#10003; Código limpio y ligero listo para Google y Meta Ads</li>
+                  <li>&#10003; IA conversacional que entiende audio y texto natural</li>
+                  <li>&#10003; Servidor administrado, SSL y backups incluidos</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="engineer-bar">
+              <span>Dirigido por <strong style="color:var(--text);">Diego Azanza</strong> · Ing. de Sistemas (+6 años en producción)</span>
+              <div class="engineer-links">
+                <a href="https://diegodeap.netlify.app/" target="_blank" rel="noopener noreferrer">Portafolio &nearr;</a>
+                <a href="https://github.com/Diegoestebanazo" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANES UNIFICADOS: 2 CARDS PRINCIPALES + 1 BANDA HORIZONTAL ENTERPRISE -->
+    <section id="planes" class="section border-top">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Inversión transparente</p>
+          <h2>Precios claros, pago 50/50 y cero letras pequeñas.</h2>
+          <p class="muted-copy">El dominio siempre queda a tu nombre. El pago anual de infraestructura incluye 2 meses gratis.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- CARD 1: Presencia Web Pro -->
           <article class="plan-card">
-            <div class="plan-top">
-              <span class="plan-eyebrow">Esencial</span>
+            <div>
+              <span class="plan-eyebrow">01 · Presencia Digital</span>
               <h3>Presencia Web Pro</h3>
-              <p>Para consultorios, restaurantes, profesionales y comercios locales.</p>
+              <p class="plan-summary">Sitio veloz diseñado para convertir tráfico de Google y anuncios en conversaciones de WhatsApp.</p>
+
+              <div class="plan-price-block">
+                <div class="price-main">
+                  <strong>$220</strong>
+                  <span>pago único (50/50)</span>
+                </div>
+                <p class="price-recurring">+ $29/mes infraestructura y soporte · Anual $290 (2 meses gratis)</p>
+                <p class="price-note">Web Corporativa hasta 5 páginas: <span class="mono" style="color:var(--text);">$390 + $35/mes</span></p>
+              </div>
+
+              <ul class="plan-list" style="margin-top:18px;">
+                <li>Diseño a medida responsive optimizado para celular (&lt; 1s)</li>
+                <li>SEO técnico completo (sitemap, schema, velocidad y eventos Ads)</li>
+                <li>Botones directos a WhatsApp y captura de prospectos</li>
+                <li>Hosting rápido, certificado SSL, respaldos y ajustes mensuales</li>
+              </ul>
             </div>
-            <div class="plan-price">
-              <div><strong>$220</strong><span>pago único</span></div>
-              <p class="recurring">+ $29 / mes hosting y soporte</p>
+
+            <div class="plan-actions">
+              <a href="https://wa.me/593967303778?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Presencia%20Web%20Pro%20(%24220%20%2B%20%2429%2Fmes)." class="btn-secondary btn-full" data-plan="Presencia Web Pro" data-wa-link="Hola, quiero cotizar el plan Presencia Web Pro ($220 + $29/mes).">
+                Solicitar Presencia Web Pro
+              </a>
             </div>
-            <ul>
-              <li>Diseño web profesional (hasta 5 secciones)</li>
-              <li>Listo para Google y anuncios (SEO técnico + velocidad)</li>
-              <li>Botón directo a WhatsApp y formulario</li>
-              <li>Servidor rápido, SSL, respaldos y 2 cambios/mes</li>
-            </ul>
-            <a href="https://wa.me/593967303778" class="btn-outline" data-plan="Presencia Web Pro" data-wa-link="Hola, quiero cotizar el plan Presencia Web Pro ($220 + $29/mes).">
-              Solicitar Plan Web Pro
-            </a>
           </article>
 
-          <article class="plan-card plan-highlight">
-            <div class="plan-top">
-              <span class="plan-eyebrow">Más elegido</span>
-              <h3>Web + WhatsApp Automático &amp; CRM</h3>
-              <p>Para clínicas, inmobiliarias, importadoras y negocios con consultas diarias.</p>
-            </div>
-            <div class="plan-price">
-              <div><strong>$590</strong><span>pago único</span></div>
-              <p class="recurring">+ $55 / mes hosting, monitoreo y soporte</p>
-            </div>
-            <ul>
-              <li>Todo lo del plan Presencia Web Pro</li>
-              <li>Respuestas automáticas 24/7 en WhatsApp (n8n)</li>
-              <li>Embudo de clientes organizado en Kommo CRM</li>
-              <li>Alertas a tu equipo y soporte prioritario</li>
-            </ul>
-            <a href="https://wa.me/593967303778" class="btn-accent" data-plan="Web + WhatsApp CRM" data-wa-link="Hola, me interesa el plan Web + WhatsApp Automático y CRM ($590 + $75/mes).">
-              Automatizar mis ventas
-            </a>
-          </article>
+          <!-- CARD 2: Automatización WhatsApp IA (Destacada) -->
+          <article class="plan-card plan-featured">
+            <div>
+              <span class="plan-eyebrow"><span class="status-dot" aria-hidden="true"></span> 02 · Más elegido</span>
+              <h3>Automatización WhatsApp IA</h3>
+              <p class="plan-summary">Responde 24/7 con tono humano, califica prospectos y agenda citas sin perder el acceso desde tu teléfono.</p>
 
-          <article class="plan-card">
-            <div class="plan-top">
-              <span class="plan-eyebrow">A medida</span>
-              <h3>Catálogo, Reservas o Sistema Web</h3>
-              <p>Para empresas que necesitan panel administrativo, catálogo o integraciones.</p>
+              <div class="tier-options">
+                <div class="tier-row">
+                  <div>
+                    <span class="tier-name">Bot Simple (sin perder tu celular)</span>
+                    <span class="tier-sub">Respuestas IA 24/7 entrenadas con tus precios y servicios</span>
+                  </div>
+                  <div class="tier-cost">
+                    $290
+                    <small>+ $45/mes</small>
+                  </div>
+                </div>
+                <div class="tier-row tier-primary">
+                  <div>
+                    <span class="tier-name">Con n8n + Agenda / CRM</span>
+                    <span class="tier-sub">Flujos avanzados, agendamiento y registro automático de leads</span>
+                  </div>
+                  <div class="tier-cost">
+                    $590
+                    <small>+ $75/mes</small>
+                  </div>
+                </div>
+                <div class="tier-row">
+                  <div>
+                    <span class="tier-name">Bundle Web + WhatsApp IA + CRM</span>
+                    <span class="tier-sub">Solución completa llave en mano con seguimiento</span>
+                  </div>
+                  <div class="tier-cost">
+                    $790
+                    <small>+ $95/mes</small>
+                  </div>
+                </div>
+              </div>
+
+              <ul class="plan-list" style="margin-top:18px;">
+                <li>Atención instantánea 24/7 sin menús robóticos de números</li>
+                <li>Derivación inteligente a un asesor humano cuando el cliente compra</li>
+                <li>Monitoreo continuo, servidor dedicado y soporte directo</li>
+              </ul>
             </div>
-            <div class="plan-price">
-              <div><strong>Desde $650</strong><span>según alcance</span></div>
-              <p class="recurring">+ $60+ / mes servidor y soporte</p>
+
+            <div class="plan-actions">
+              <a href="https://wa.me/593967303778?text=Hola%2C%20me%20interesa%20Automatizaci%C3%B3n%20WhatsApp%20IA%20con%20n8n%20%2B%20Agenda%2FCRM%20(%24590%20%2B%20%2475%2Fmes)." class="btn-primary btn-full" data-plan="WhatsApp IA n8n + CRM ($590 + $75/mes)" data-wa-link="Hola, me interesa Automatización WhatsApp IA con n8n + Agenda/CRM ($590 + $75/mes).">
+                Cotizar WhatsApp IA ($590 + $75/mes)
+              </a>
+              <a href="https://wa.me/593967303778?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Bot%20Simple%20(%24290%20%2B%20%2445%2Fmes)%20o%20el%20Bundle%20Web%20%2B%20WhatsApp%20IA%20(%24790%20%2B%20%2495%2Fmes)." class="btn-secondary btn-full" data-plan="Bot Simple / Bundle" data-wa-link="Hola, quiero información del Bot Simple ($290 + $45/mes) o el Bundle Web + WhatsApp IA ($790 + $95/mes).">
+                Consultar Bot Simple o Bundle
+              </a>
             </div>
-            <ul>
-              <li>Desarrollo a medida (React, Angular, Laravel o Node.js)</li>
-              <li>Panel propio para gestionar clientes, pedidos o citas</li>
-              <li>Integraciones con WhatsApp, Twilio o APIs</li>
-              <li>Respaldos diarios y soporte directo con ingeniero</li>
-            </ul>
-            <a href="https://wa.me/593967303778" class="btn-outline" data-plan="Sistema a Medida" data-wa-link="Hola, necesito cotizar un catálogo o sistema web a medida.">
-              Contar mi proyecto
-            </a>
           </article>
         </div>
+
+        <!-- BANDA HORIZONTAL INFERIOR: Software a Medida & Enterprise -->
+        <article class="enterprise-band">
+          <div>
+            <span class="plan-eyebrow">03 · Software a medida &amp; Enterprise</span>
+            <h3>Sistemas internos, SaaS, APIs y Kommo CRM + Meta API</h3>
+            <p class="plan-summary">Desarrollo a medida en React, Next.js, Node.js o Laravel para equipos con operaciones complejas y alto volumen de conversaciones.</p>
+          </div>
+          <div class="enterprise-specs">
+            <span><strong>Software / SaaS / APIs:</strong> $450 – $3,000+</span>
+            <span><strong>Kommo + Meta API:</strong> $750+ + $120/mes</span>
+            <span style="color:var(--text-muted);">Licencias oficiales de terceros se facturan aparte.</span>
+          </div>
+          <div>
+            <a href="https://wa.me/593967303778?text=Hola%2C%20necesito%20cotizar%20un%20proyecto%20de%20Software%20a%20Medida%20o%20Kommo%20CRM%20%2B%20Meta%20API." class="btn-secondary" data-plan="Software a Medida & Enterprise" data-wa-link="Hola, necesito cotizar un proyecto de Software a Medida o Kommo CRM + Meta API.">
+              Hablar con ingeniería &rarr;
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- PROCESO -->
-    <section id="como" class="section">
+    <section id="como" class="section border-top">
       <div class="wrap">
-        <p class="kicker">Proceso simple</p>
-        <h2>De idea a funcionando en 3 pasos.</h2>
-        <div class="steps-line">
-          <div class="step-box">
-            <strong>1. Llamada de 15 minutos</strong>
-            <p>Entendemos qué vendes y te decimos con honestidad qué necesitas (sin cobrarte extras innecesarios).</p>
+        <div class="section-head">
+          <p class="kicker">Proceso de ejecución</p>
+          <h2>De diagnóstico a producción en días, no meses.</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-idx">STEP 01</span>
+            <h3>Diagnóstico de 15 minutos</h3>
+            <p>Analizamos tu flujo comercial actual y te proponemos la arquitectura exacta que necesitas, sin inflar el alcance.</p>
           </div>
-          <div class="step-box">
-            <strong>2. Avance real en días</strong>
-            <p>Te pasamos un enlace en vivo para revisar diseño, textos y probar el flujo desde tu propio celular.</p>
+          <div class="step-card">
+            <span class="step-idx">STEP 02</span>
+            <h3>Prototipo real en vivo</h3>
+            <p>En pocos días pruebas tu web y los flujos de WhatsApp directamente desde tu celular antes de salir a producción.</p>
           </div>
-          <div class="step-box">
-            <strong>3. Publicación y respaldo</strong>
-            <p>Dejamos tu dominio, Google y automatizaciones corriendo, con soporte mensual continuo.</p>
+          <div class="step-card">
+            <span class="step-idx">STEP 03</span>
+            <h3>Despliegue y respaldo continuo</h3>
+            <p>Publicamos bajo tu dominio con SSL, analítica activa y soporte mensual directo con el equipo técnico.</p>
           </div>
         </div>
       </div>
@@ -287,70 +436,72 @@
       <div class="wrap faq-grid">
         <div>
           <p class="kicker">Preguntas frecuentes</p>
-          <h2>Dudas reales antes de empezar.</h2>
+          <h2>Respuestas directas antes de empezar.</h2>
         </div>
         <div class="faq-items">
           <details open>
-            <summary>¿Cómo son los pagos y entregan factura en Ecuador?</summary>
-            <p>Trabajamos 50% al iniciar y 50% al entregar tu web publicada. Emitimos factura electrónica y aceptamos transferencia bancaria local.</p>
+            <summary>¿Cómo funcionan los pagos y la facturación en Ecuador?</summary>
+            <p>Trabajamos 50% al iniciar y 50% contra entrega con factura electrónica en Ecuador (transferencia bancaria o tarjeta). El mantenimiento mensual puede pagarse mes a mes o anual con 2 meses gratis.</p>
           </details>
           <details>
-            <summary>¿La página queda lista para aparecer en Google y hacer publicidad?</summary>
-            <p>Sí. Entregamos estructura SEO completa, mapa del sitio (sitemap.xml), robots.txt, carga rápida en celular y eventos preparados para medir clics en Google Ads y Meta Ads.</p>
+            <summary>¿La página queda lista para Google y campañas de anuncios?</summary>
+            <p>Sí. Incluye SEO técnico completo, sitemap.xml, robots.txt, carga rápida en celular y eventos listos para medir conversiones en Google Ads y Meta Ads.</p>
           </details>
           <details>
-            <summary>¿Qué pasa si quiero cancelar el mantenimiento mensual o no me convence el diseño?</summary>
-            <p>Sin contratos amarrados: si la primera propuesta visual no te convence, la ajustamos o rehacemos sin costo adicional. Y si en el futuro decides cancelar el mantenimiento mensual, tu dominio y tu sitio siguen siendo 100% tuyos.</p>
-          </details>
-          <details>
-            <summary>¿El dominio queda a mi nombre?</summary>
-            <p>Siempre. Tu dominio es 100% tuyo; si ya tienes uno, lo conectamos sin caídas.</p>
+            <summary>¿Qué pasa si quiero cancelar el mantenimiento mensual?</summary>
+            <p>Sin contratos amarrados. Tu dominio y tu sitio siguen siendo 100% tuyos en todo momento.</p>
           </details>
           <details>
             <summary>¿En cuánto tiempo entregan?</summary>
-            <p>Entre 5 y 10 días laborables para páginas web, y entre 10 y 15 días si incluye automatización de WhatsApp y CRM.</p>
+            <p>Entre 5 y 10 días laborables para páginas web, y entre 10 y 15 días si incluye automatización de WhatsApp IA y CRM.</p>
           </details>
         </div>
       </div>
     </section>
 
     <!-- CTA FINAL -->
-    <section id="contacto" class="section">
-      <div class="wrap closing-banner">
-        <div>
-          <p class="kicker light">Atención directa con especialista</p>
-          <h2>¿Vemos en 15 minutos cómo mejorar la web y el WhatsApp de tu negocio?</h2>
-          <p>Te atiende directamente el ingeniero encargado de tu proyecto, sin intermediarios.</p>
-        </div>
-        <div class="closing-actions">
-          <a href="https://wa.me/593967303778" class="btn-accent" data-plan="CTA Final" data-wa-link="Hola, vengo de NexoKora y quiero agendar mi diagnóstico de 15 minutos.">
-            Escribir por WhatsApp
-          </a>
-          <a href="mailto:hola@nexokora.com" class="btn-light-outline" data-email-link>
-            hola@nexokora.com
-          </a>
+    <section id="contacto" class="section border-top">
+      <div class="wrap">
+        <div class="closing-banner">
+          <div>
+            <p class="kicker"><span class="status-dot" aria-hidden="true"></span> Disponible para nuevos proyectos</p>
+            <h2>¿Revisamos en 15 minutos cómo acelerar tu web y tu WhatsApp?</h2>
+            <p class="muted-copy">Conversas directamente con el ingeniero que construirá tu solución.</p>
+          </div>
+          <div class="closing-actions">
+            <a href="https://wa.me/593967303778?text=Hola%2C%20vengo%20de%20NexoKora%20y%20quiero%20agendar%20mi%20diagn%C3%B3stico%20de%2015%20minutos." class="btn-primary" data-plan="CTA Final" data-wa-link="Hola, vengo de NexoKora y quiero agendar mi diagnóstico de 15 minutos.">
+              Escribir por WhatsApp
+            </a>
+            <a href="mailto:hola@nexokora.com" class="btn-secondary" data-email-link>
+              hola@nexokora.com
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-row">
-      <span>&copy; <span id="year"></span> <strong data-brand-name>NexoKora</strong> · Latam &amp; España</span>
-      <div class="legal-links">
-        <button type="button" class="legal-btn" data-modal="privacidad">Política de Privacidad</button>
-        <button type="button" class="legal-btn" data-modal="terminos">Términos del Servicio</button>
+    <div class="wrap footer-stack">
+      <a href="./invitaciones/" class="atelier-crosslink">
+        ¿Buscas invitaciones digitales para bodas o 15 años? <strong style="color:var(--text);">Visita Kora Atelier &rarr;</strong>
+      </a>
+      <div class="footer-row">
+        <span>&copy; <span id="year">2026</span> <strong data-brand-name style="color:var(--text);">NexoKora</strong> · Ecuador, Latam &amp; España · <a href="./web-clinicas/" style="color:var(--text-secondary);">Web para Clínicas</a></span>
+        <div class="legal-links">
+          <button type="button" class="legal-btn" data-modal="privacidad">Política de Privacidad</button>
+          <button type="button" class="legal-btn" data-modal="terminos">Términos del Servicio</button>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- BOTÓN FLOTANTE WHATSAPP -->
-  <a href="https://wa.me/593967303778" class="wa-float" aria-label="Escribir por WhatsApp" data-plan="Botón Flotante" data-wa-link="Hola, quiero cotizar una página web o automatización para mi negocio.">
+  <!-- BOTÓN FLOTANTE COMPACTO WHATSAPP (OCULTO EN HERO) -->
+  <a href="https://wa.me/593967303778?text=Hola%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20o%20automatizaci%C3%B3n%20para%20mi%20negocio." class="wa-float" id="wa-float" aria-label="Escribir por WhatsApp" data-plan="Botón Flotante" data-wa-link="Hola, quiero cotizar una página web o automatización para mi negocio.">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43zM12.07 21.8a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.91 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
-    <span>WhatsApp</span>
   </a>
 
-  <!-- MODAL LEGAL (REQUISITO ADS) -->
+  <!-- MODAL LEGAL -->
   <dialog id="legal-modal" class="legal-modal">
     <div class="modal-head">
       <h3 id="modal-title">Política de Privacidad</h3>
