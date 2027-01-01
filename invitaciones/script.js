@@ -124,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     terminos: {
       title: "Términos del Servicio",
-      body: "Las invitaciones digitales se contratan con 50% al iniciar y 50% contra aprobación final antes de compartir el enlace. El enlace permanece activo durante 12 meses."
+      body: "Las invitaciones digitales se contratan con 50% al iniciar y 50% contra aprobación final antes de compartir el enlace. El enlace permanece activo durante 12 meses (renovable).\n\nDiseños personalizados: si solicitas un diseño, estilo visual o apertura interactiva nueva fuera del catálogo existente, adquieres el derecho de uso para tu evento durante el período contratado. La propiedad intelectual, código fuente, maquetación, animaciones y el derecho de incorporar la plantilla base al catálogo general (sin ningún dato ni imagen tuya) pertenecen a Nexokora / Kora Atelier.\n\nPrivacidad de tu evento: tus fotografías, nombres, textos personales, ubicaciones privadas y listas de invitados son 100% tuyos y nunca se publican en demos ni redes sin tu autorización expresa.\n\nMarca blanca (Wedding Planners): la invitación se entrega sin logotipo de Nexokora para el evento contratado; el código fuente y la plataforma base no se transfieren ni revenden fuera del convenio."
     }
   };
   document.querySelectorAll("[data-modal]").forEach((btn) => {
@@ -132,6 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const d = LEGAL[btn.getAttribute("data-modal")];
       if (d && modal) {
         modalTitle.textContent = d.title;
+        modalBody.style.whiteSpace = "pre-line";
         modalBody.textContent = d.body;
         modal.showModal();
       }
