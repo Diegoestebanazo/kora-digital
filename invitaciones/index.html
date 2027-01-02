@@ -24,7 +24,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Schema.org: Product + FAQPage -->
@@ -102,19 +102,38 @@
   </header>
 
   <main>
-    <!-- HERO EDITORIAL + MARCO REALISTA DE IPHONE -->
+    <!-- HERO COUTURE: 3D FLOATING LUXURY STATIONERY SUITE (ÚNICO DE KORA ATELIER) -->
     <section id="coleccion" class="hero">
+      <div class="hero-aura" aria-hidden="true">
+        <div class="aura-orb aura-orb-1"></div>
+        <div class="aura-orb aura-orb-2"></div>
+        <svg class="botanical-gobo" viewBox="0 0 320 320" fill="none">
+          <path d="M290 10 C220 75, 170 155, 110 270" stroke="#241A1D" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="222" cy="84" rx="44" ry="16" transform="rotate(-38 222 84)" fill="#241A1D"/>
+          <ellipse cx="246" cy="138" rx="42" ry="15" transform="rotate(-18 246 138)" fill="#241A1D"/>
+          <ellipse cx="164" cy="146" rx="46" ry="16" transform="rotate(-58 164 146)" fill="#241A1D"/>
+          <ellipse cx="192" cy="204" rx="40" ry="14" transform="rotate(-24 192 204)" fill="#241A1D"/>
+          <ellipse cx="122" cy="212" rx="38" ry="14" transform="rotate(-62 122 212)" fill="#241A1D"/>
+        </svg>
+      </div>
+      <div class="motes-layer" aria-hidden="true">
+        <span class="mote mote-1"></span>
+        <span class="mote mote-2"></span>
+        <span class="mote mote-3"></span>
+        <span class="mote mote-4"></span>
+        <span class="mote mote-5"></span>
+      </div>
+
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">Bodas · 15 Años · Galas · Ecuador &amp; Latam</p>
-          <h1>Invitaciones digitales <em>estilo editorial</em> que se sienten como papel fino.</h1>
+          <p class="eyebrow">Bodas · 15 Años · Galas · Atelier Digital</p>
+          <h1>Tu gran día merece una entrada que haga <em>suspirar</em>.</h1>
           <p class="lead">
-            Apertura de sobre con sello de lacre, confirmación RSVP en un toque, panel privado de mesas y pases personales con código QR para un ingreso impecable.
+            Invitaciones digitales con sello de lacre para abrir en WhatsApp—con confirmación RSVP por cupos y pase QR elegante en puerta.
           </p>
 
-          <!-- SELECTOR MINIMALISTA DE 3 ESTILOS -->
-          <div class="style-picker" aria-label="Seleccionar estilo de vista previa">
-            <span class="picker-label">Explora una colección</span>
+          <!-- SELECTOR DE 3 COLECCIONES -->
+          <div class="style-picker" aria-label="Explorar colección">
             <div class="picker-btns" role="tablist">
               <button type="button" class="style-btn active" data-theme="boda" role="tab" aria-selected="true">Boda Editorial</button>
               <button type="button" class="style-btn" data-theme="xv" role="tab" aria-selected="false">XV Años</button>
@@ -128,211 +147,433 @@
             </a>
             <a href="#paquetes" class="btn-outline">Ver paquetes desde $49</a>
           </div>
+
+          <div class="hero-trust">
+            <span><i>&#10003;</i> Pases por nombre y cupo</span>
+            <span><i>&#10003;</i> Check-in QR en 2 seg</span>
+            <span><i>&#10003;</i> Entrega 48–72h</span>
+          </div>
         </div>
 
-        <!-- MARCO REALISTA DE IPHONE CON SOBRE Y SELLO DE LACRE -->
-        <div class="iphone-stage">
-          <div class="iphone-shell" aria-label="Vista previa editorial en iPhone">
-            <div class="iphone-screen theme-boda" id="iphone-screen">
-              <div class="dynamic-island" aria-hidden="true"></div>
-
-              <div class="inv-preview-top">
-                <p class="inv-kicker" id="preview-kicker">BODA EDITORIAL · COLECCIÓN ATELIER</p>
-                <p class="inv-names" id="preview-names">Mateo <em>&amp;</em> Camila</p>
-                <p class="inv-meta" id="preview-date">18 · OCTUBRE · 2027</p>
-              </div>
-
-              <div class="envelope-showcase" aria-hidden="true">
-                <div class="envelope-flap"></div>
-                <div class="wax-seal">
-                  <span class="wax-monogram" id="preview-seal">M&amp;C</span>
+        <!-- SUITE DE PAPELERÍA DE LUJO EN 3D (4 PLANOS DE PROFUNDIDAD Z) -->
+        <div class="stationery-stage">
+          <div class="stationery-hitarea" id="atelier-3d-hitarea">
+            <div class="stationery-rig theme-boda" id="atelier-3d-rig" aria-label="Suite editorial 3D de invitación con sello de lacre y pase QR">
+              <!-- Z 0px: Tarjeta de Algodón 600gsm -->
+              <div class="cotton-card">
+                <div class="cotton-inner-frame">
+                  <div>
+                    <p class="suite-kicker" id="preview-kicker">BODA EDITORIAL · ATELIER</p>
+                    <p class="suite-script" id="preview-names">Mateo &amp; Camila</p>
+                    <p class="suite-date" id="preview-date">18 · OCTUBRE · 2027</p>
+                  </div>
+                  <p class="suite-place" id="preview-place">Hacienda San Rafael · 16:30</p>
                 </div>
               </div>
 
-              <div class="inv-preview-bottom">
-                <p class="inv-place" id="preview-place">Hacienda San Rafael · 16:30</p>
-                <div class="inv-pills">
-                  <span>Sobre animado</span>
-                  <span>RSVP en vivo</span>
-                  <span>Pase QR</span>
+              <!-- Z +28px: Banda translúcida de papel vegetal (vellum) -->
+              <div class="vellum-band" aria-hidden="true">
+                <span class="vellum-side-text">INVITACIÓN</span>
+                <span class="vellum-side-text">PERSONAL</span>
+              </div>
+
+              <!-- Z +48px: Sello de lacre 3D esculpido -->
+              <div class="wax-seal-3d" aria-hidden="true">
+                <span class="wax-monogram" id="preview-seal">M&amp;C</span>
+              </div>
+
+              <!-- Z +68px: Pase RSVP + QR flotante -->
+              <div class="rsvp-pass-3d" aria-hidden="true">
+                <div class="pass-info">
+                  <strong id="pass-guest">Familia Mendoza</strong>
+                  <span id="pass-status">2 cupos confirmados · Mesa 04</span>
                 </div>
-                <a href="https://demo.nexokora.com/i/vip-sofia-alejandro?demo=1" target="_blank" rel="noopener noreferrer" class="inv-open-cta">
-                  Abrir demo interactiva &nearr;
-                </a>
+                <div class="pass-qr-mini">
+                  <svg viewBox="0 0 40 40" width="34" height="34" fill="#241A1D">
+                    <rect x="2" y="2" width="11" height="11" fill="none" stroke="#241A1D" stroke-width="2.5"/>
+                    <rect x="5" y="5" width="5" height="5"/>
+                    <rect x="27" y="2" width="11" height="11" fill="none" stroke="#241A1D" stroke-width="2.5"/>
+                    <rect x="30" y="5" width="5" height="5"/>
+                    <rect x="2" y="27" width="11" height="11" fill="none" stroke="#241A1D" stroke-width="2.5"/>
+                    <rect x="5" y="30" width="5" height="5"/>
+                    <rect x="17" y="4" width="4" height="4"/>
+                    <rect x="17" y="12" width="6" height="4"/>
+                    <rect x="17" y="20" width="4" height="6"/>
+                    <rect x="25" y="18" width="6" height="4"/>
+                    <rect x="25" y="26" width="5" height="5"/>
+                    <rect x="33" y="26" width="5" height="12"/>
+                    <rect x="17" y="31" width="6" height="7"/>
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
-          <p class="iphone-caption">Vista previa interactiva · Estilos editoriales y aperturas listas para personalizar</p>
+          <p class="guest-whisper"><i></i> 148 invitados confirmados · Lista en vivo</p>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCIA -->
+    <!-- SECCIÓN 2: EXPERIENCIA EN 3D CONTROLADA POR SCROLL -->
     <section id="incluye" class="section border-top">
       <div class="wrap">
-        <p class="eyebrow">Artesanía digital</p>
-        <h2 class="sec-title">Diseñada para emocionar al abrir y ordenar toda tu logística.</h2>
-        <div class="features-editorial">
-          <article class="f-item">
-            <span>01</span>
-            <h3>Estética editorial y sobre interactivo</h3>
-            <p>Personalizamos paleta, tipografía serif fina, música opcional, galería, itinerario, vestimenta, mapa GPS y lluvia de sobres.</p>
+        <div class="exp-head">
+          <p class="eyebrow">Artesanía digital</p>
+          <h2 class="sec-title">Emoción al abrir. <em>Orden absoluto</em> el día del evento.</h2>
+        </div>
+
+        <!-- PANEL 1: ABANICO 3D DE PAPELERÍA QUE SE ABRE CON EL SCROLL -->
+        <article class="exp-feature-wide" data-scroll-3d>
+          <div class="fan-3d-stage" aria-label="Abanico 3D de piezas editoriales de la invitación">
+            <div class="fan-3d-rig">
+              <div class="fan-card fan-card-back">
+                <span class="fan-tag">GALERÍA &amp; MÚSICA</span>
+                <span class="fan-meta">Historia, fotos y melodía al abrir</span>
+              </div>
+              <div class="fan-card fan-card-mid">
+                <span class="fan-tag">ITINERARIO &amp; MAPA</span>
+                <span class="fan-meta">GPS directo · Código de vestimenta</span>
+              </div>
+              <div class="fan-card fan-card-front">
+                <span class="fan-tag">COLECCIÓN ATELIER</span>
+                <span class="fan-script">Mateo &amp; Camila</span>
+                <span class="fan-meta">18 de Octubre · Sobre con sello de lacre</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow">01 · Diseño a medida</p>
+            <h3>Una experiencia editorial hecha para tu estilo</h3>
+            <p class="lead">Adaptamos paleta, tipografía, música, galería de fotos, itinerario, mapa GPS y lluvia de sobres en un enlace ligero que abre al instante en WhatsApp.</p>
+            <div class="exp-chips">
+              <span class="exp-chip">Bodas &amp; XV Años</span>
+              <span class="exp-chip">Lluvia de sobres / Cuenta</span>
+              <span class="exp-chip">Música opcional</span>
+              <span class="exp-chip">Mapa GPS &amp; Vestimenta</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PANELES 2 Y 3: RSVP EN CAPAS Z + PASE QR CON ESCÁNER 3D -->
+        <div class="exp-duo-grid">
+          <article class="exp-panel" data-scroll-3d>
+            <div class="rsvp-3d-stage" aria-label="Tarjetas 3D de confirmaciones RSVP en tiempo real">
+              <div class="rsvp-3d-deck">
+                <div class="rsvp-card-3d r1">
+                  <div>
+                    <strong>Sofía Ruiz</strong>
+                    <span>1 cupo asignado · Menú vegetariano</span>
+                  </div>
+                  <span class="rsvp-pill">Confirmado</span>
+                </div>
+                <div class="rsvp-card-3d r2">
+                  <div>
+                    <strong>Valentina &amp; Andrés</strong>
+                    <span>2 cupos asignados · Mesa 07</span>
+                  </div>
+                  <span class="rsvp-pill">Confirmado</span>
+                </div>
+                <div class="rsvp-card-3d r3">
+                  <div>
+                    <strong>Familia Mendoza</strong>
+                    <span>2 cupos exactos · Mesa 04</span>
+                  </div>
+                  <span class="rsvp-pill">142 / 160 ✓</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <p class="eyebrow">02 · RSVP inteligente</p>
+              <h3>Cupos exactos sin perseguir respuestas</h3>
+              <p class="lead">Tus invitados confirman en 1 toque sin descargar apps. Cupos bloqueados (sin extras imprevistos) y lista exportable para tu catering.</p>
+            </div>
           </article>
-          <article class="f-item">
-            <span>02</span>
-            <h3>Confirmación RSVP por cupos exactos</h3>
-            <p>Cada familia abre su invitación personalizada con su nombre y cupos asignados. Tú ves confirmaciones y mesas en tiempo real.</p>
-          </article>
-          <article class="f-item">
-            <span>03</span>
-            <h3>Check-in QR elegante en puerta</h3>
-            <p>Sin apps pesadas ni equipos extra: tus anfitriones escanean el pase QR desde cualquier teléfono en 2 segundos.</p>
+
+          <article class="exp-panel" data-scroll-3d>
+            <div class="qr-3d-stage" aria-label="Pase QR 3D con escaneo en puerta">
+              <div class="qr-3d-ticket">
+                <div class="qr-ticket-info">
+                  <small>PASE PERSONAL · VIP</small>
+                  <strong>Familia Mendoza</strong>
+                  <span>2 cupos · Mesa 04 · 16:30</span>
+                </div>
+                <div class="qr-scan-box" aria-hidden="true">
+                  <div class="qr-laser"></div>
+                  <svg viewBox="0 0 40 40" width="62" height="62" fill="#241A1D">
+                    <rect x="2" y="2" width="11" height="11" fill="none" stroke="#241A1D" stroke-width="2.5"/>
+                    <rect x="5" y="5" width="5" height="5"/>
+                    <rect x="27" y="2" width="11" height="11" fill="none" stroke="#241A1D" stroke-width="2.5"/>
+                    <rect x="30" y="5" width="5" height="5"/>
+                    <rect x="2" y="27" width="11" height="11" fill="none" stroke="#241A1D" stroke-width="2.5"/>
+                    <rect x="5" y="30" width="5" height="5"/>
+                    <rect x="17" y="4" width="4" height="4"/>
+                    <rect x="17" y="12" width="6" height="4"/>
+                    <rect x="17" y="20" width="4" height="6"/>
+                    <rect x="25" y="18" width="6" height="4"/>
+                    <rect x="25" y="26" width="5" height="5"/>
+                    <rect x="33" y="26" width="5" height="12"/>
+                    <rect x="17" y="31" width="6" height="7"/>
+                  </svg>
+                </div>
+                <span class="qr-approved-chip">&#10003; Acceso aprobado · 2 seg</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="eyebrow">03 · Check-in QR</p>
+              <h3>Ingreso elegante desde cualquier celular</h3>
+              <p class="lead">Tu hostess o familiar escanea el QR en 2 segundos, con búsqueda por apellido y lista offline de respaldo para haciendas.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- PROCESO -->
+    <!-- SECCIÓN 3A: ATELIER FOLIO — PROCESO 48 A 72 HORAS -->
     <section class="section soft-bg">
       <div class="wrap">
-        <p class="eyebrow">Entrega en 48 a 72 horas</p>
-        <h2 class="sec-title">Tres pasos simples para tener tu invitación lista.</h2>
-        <div class="steps-3">
-          <div class="step-card">
-            <strong>1. Eliges estilo y paquete</strong>
-            <p>Compartes tus fotos, fecha, lugares e itinerario con nosotros por WhatsApp.</p>
-          </div>
-          <div class="step-card">
-            <strong>2. Revisas en tu propio celular</strong>
-            <p>En 48–72 horas pruebas tu invitación real y afinamos cada detalle tipográfico.</p>
-          </div>
-          <div class="step-card">
-            <strong>3. Envías y controlas en vivo</strong>
-            <p>Compartes los enlaces por WhatsApp y sigues cada confirmación desde tu panel privado.</p>
+        <div class="exp-head">
+          <p class="eyebrow">Entrega en 48 a 72 horas · Pago 50/50</p>
+          <h2 class="sec-title">De tus fotos a tu invitación lista <em>en 3 días</em>.</h2>
+        </div>
+
+        <div class="folio-stage" data-scroll-3d>
+          <div class="folio-rule" aria-hidden="true"></div>
+          <div class="steps-3">
+            <article class="folio-step">
+              <span class="folio-num">01</span>
+              <span class="folio-time">Hora 0 · Reserva 50%</span>
+              <strong>Eliges estilo y envías datos</strong>
+              <p>Nos pasas fotos, fecha, lugares e itinerario por WhatsApp y separas tu fecha con el 50%.</p>
+            </article>
+            <article class="folio-step">
+              <span class="folio-num">02</span>
+              <span class="folio-time">48h · Prueba en vivo</span>
+              <strong>Revisas en tu celular</strong>
+              <p>Pruebas tu invitación real en tu teléfono y ajustamos textos, colores o detalles sin costo extra.</p>
+            </article>
+            <article class="folio-step">
+              <span class="folio-num">03</span>
+              <span class="folio-time">72h · Listo para enviar</span>
+              <strong>Apruebas y compartes</strong>
+              <p>Al aprobar cancelas el 50% restante y empiezas a compartir tus enlaces por WhatsApp al instante.</p>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PAQUETES -->
+    <!-- SECCIÓN 3B: COUTURE 3D RATE CARDS (#paquetes) -->
     <section id="paquetes" class="section">
       <div class="wrap">
-        <p class="eyebrow">Inversión transparente</p>
-        <h2 class="sec-title">Paquetes pensados para cada celebración.</h2>
+        <div class="exp-head" style="margin-bottom:24px;">
+          <p class="eyebrow">Inversión transparente</p>
+          <h2 class="sec-title">Paquetes pensados para <em>cada celebración</em>.</h2>
+        </div>
+
+        <div class="pack-controls">
+          <div class="pay-toggle" role="tablist" aria-label="Modo de visualización de precios">
+            <button type="button" class="pay-btn active" role="tab" aria-selected="true" data-pay-mode="full">Pago total</button>
+            <button type="button" class="pay-btn" role="tab" aria-selected="false" data-pay-mode="deposit">Ver reserva 50%</button>
+          </div>
+          <div class="pack-guarantees">
+            <span><i>&#10003;</i> Invitados ilimitados</span>
+            <span><i>&#10003;</i> 12 meses online</span>
+            <span><i>&#10003;</i> Cambios de horario y mesas sin costo</span>
+          </div>
+        </div>
 
         <div class="packs-grid">
-          <article class="pack">
-            <div>
-              <p class="pack-label">Esencial</p>
-              <h3>Invitación Editorial</h3>
-              <div class="pack-price"><strong>$49</strong><span>pago único · 1 año online</span></div>
-              <ul>
-                <li>Diseño editorial con apertura de sobre y animaciones suaves</li>
-                <li>Cuenta regresiva, itinerario, vestimenta y mapa GPS</li>
-                <li>Confirmación RSVP directa a WhatsApp</li>
-                <li>Enlace activo por 12 meses con hosting incluido</li>
-              </ul>
-            </div>
-            <a href="https://wa.me/593967303778?text=Hola%2C%20me%20interesa%20el%20paquete%20Esencial%20(%2449)%20de%20Kora%20Atelier." class="btn-outline" data-plan="Esencial ($49)" data-wa-link="Hola, me interesa el paquete Esencial ($49) de Kora Atelier.">
-              Cotizar Esencial ($49)
-            </a>
-          </article>
+          <div class="atelier-tilt-wrap" data-atelier-tilt>
+            <article class="pack">
+              <div class="pack-fx" aria-hidden="true"></div>
+              <div class="pack-inner">
+                <div>
+                  <p class="pack-label">Esencial · Solo lectura</p>
+                  <h3>Invitación Editorial</h3>
+                  <div class="pack-badges">
+                    <span class="pack-badge">RSVP a WhatsApp</span>
+                    <span class="pack-badge">12 meses online</span>
+                  </div>
+                  <p class="pack-ideal">RSVP directo a tu WhatsApp (sin panel ni QR en puerta).</p>
+                  <div class="pack-price">
+                    <strong data-price-full="$49" data-price-deposit="$24.50">$49</strong>
+                    <span data-price-suffix>pago único</span>
+                  </div>
+                  <p class="pack-deposit" data-deposit-note>Reserva hoy con 50% ($24.50) · 50% al aprobar</p>
+                  <ul>
+                    <li>Sobre animado, música opcional y galería</li>
+                    <li>Itinerario, vestimenta, mapa GPS y lluvia de sobres</li>
+                    <li>Confirmación directa por mensaje a WhatsApp</li>
+                    <li>Hosting incluido por 12 meses sin límite de envíos</li>
+                  </ul>
+                </div>
+                <a href="https://wa.me/593967303778?text=Hola%2C%20me%20interesa%20el%20paquete%20Esencial%20(%2449)%20de%20Kora%20Atelier." class="btn-outline" data-plan="Esencial ($49)" data-wa-link="Hola, me interesa el paquete Esencial ($49) de Kora Atelier.">
+                  Cotizar Esencial ($49)
+                </a>
+              </div>
+            </article>
+          </div>
 
-          <article class="pack pack-star">
-            <div>
-              <p class="pack-label">Más elegido</p>
-              <h3>Completo + Panel Admin &amp; Check-in QR</h3>
-              <div class="pack-price"><strong>$119</strong><span>pago único</span></div>
-              <ul>
-                <li>Todo lo del paquete Esencial</li>
-                <li>Panel privado para gestionar invitados, cupos y mesas</li>
-                <li>Pases individuales con código QR único</li>
-                <li>Escáner QR en puerta desde cualquier celular</li>
-                <li>Exportación de lista confirmada para catering</li>
-              </ul>
-            </div>
-            <a href="https://wa.me/593967303778?text=Hola%2C%20quiero%20reservar%20el%20paquete%20Completo%20%2B%20Panel%20Admin%20y%20Check-in%20QR%20(%24119)." class="btn-gold" data-plan="Completo + QR ($119)" data-wa-link="Hola, quiero reservar el paquete Completo + Panel Admin y Check-in QR ($119).">
-              Reservar Completo ($119)
-            </a>
-          </article>
+          <div class="atelier-tilt-wrap is-center" data-atelier-tilt>
+            <article class="pack pack-star">
+              <span class="pack-float-seal">Más elegido · Bodas &amp; XV</span>
+              <div class="pack-fx" aria-hidden="true"></div>
+              <div class="pack-inner">
+                <div>
+                  <p class="pack-label">Estándar de Boda &amp; XV</p>
+                  <h3>Completo + Panel Admin &amp; Check-in QR</h3>
+                  <div class="pack-badges">
+                    <span class="pack-badge">Panel + QR en puerta</span>
+                    <span class="pack-badge">Carga desde Excel</span>
+                  </div>
+                  <p class="pack-ideal">Lista automática, cupos bloqueados y cero colados.</p>
+                  <div class="pack-price">
+                    <strong data-price-full="$119" data-price-deposit="$59.50">$119</strong>
+                    <span data-price-suffix>pago único</span>
+                  </div>
+                  <p class="pack-deposit" data-deposit-note>Reserva hoy con 50% ($59.50) · 50% al aprobar</p>
+                  <ul>
+                    <li>Todo lo del paquete Esencial (12 meses online)</li>
+                    <li>Panel privado + carga masiva de invitados desde Excel</li>
+                    <li>Pases QR únicos con cupos exactos por familia</li>
+                    <li>Escáner en puerta + búsqueda por apellido offline</li>
+                    <li>Exportación de lista confirmada para catering</li>
+                  </ul>
+                </div>
+                <a href="https://wa.me/593967303778?text=Hola%2C%20quiero%20reservar%20el%20paquete%20Completo%20%2B%20Panel%20Admin%20y%20Check-in%20QR%20(%24119)." class="btn-gold" data-plan="Completo + QR ($119)" data-wa-link="Hola, quiero reservar el paquete Completo + Panel Admin y Check-in QR ($119).">
+                  Reservar Completo ($119)
+                </a>
+              </div>
+            </article>
+          </div>
 
-          <article class="pack">
-            <div>
-              <p class="pack-label">VIP</p>
-              <h3>Dominio Propio .com + VIP</h3>
-              <div class="pack-price"><strong>$169</strong><span>pago único</span></div>
-              <ul>
-                <li>Todo lo del paquete Completo + Panel Admin y Check-in QR</li>
-                <li>Dominio propio .com (ej. mateoycamila.com)</li>
-                <li>Secciones extra (hospedaje, menú, galería post-evento)</li>
-                <li>Soporte prioritario hasta el día del evento</li>
-              </ul>
-            </div>
-            <a href="https://wa.me/593967303778?text=Hola%2C%20me%20interesa%20el%20paquete%20Dominio%20Propio%20.com%20%2B%20VIP%20(%24169)." class="btn-outline" data-plan="Dominio Propio VIP ($169)" data-wa-link="Hola, me interesa el paquete Dominio Propio .com + VIP ($169).">
-              Consultar VIP ($169)
-            </a>
-          </article>
+          <div class="atelier-tilt-wrap" data-atelier-tilt>
+            <article class="pack pack-vip">
+              <div class="pack-fx" aria-hidden="true"></div>
+              <div class="pack-inner">
+                <div>
+                  <p class="pack-label">VIP · Llave en mano</p>
+                  <h3>Dominio Propio .com + VIP</h3>
+                  <div class="pack-badges">
+                    <span class="pack-badge">Dominio .com</span>
+                    <span class="pack-badge">Cargamos tu lista</span>
+                  </div>
+                  <p class="pack-ideal">Tu enlace propio sin marca y cero estrés operativo.</p>
+                  <div class="pack-price">
+                    <strong data-price-full="$169" data-price-deposit="$84.50">$169</strong>
+                    <span data-price-suffix>pago único</span>
+                  </div>
+                  <p class="pack-deposit" data-deposit-note>Reserva hoy con 50% ($84.50) · 50% al aprobar</p>
+                  <ul>
+                    <li>Todo lo del paquete Completo + Panel Admin y QR</li>
+                    <li>Cargamos tu lista de invitados y mesas por ti</li>
+                    <li>Dominio propio .com (1er año incluido, renovación opcional)</li>
+                    <li>Secciones extra (hospedaje, menú, galería post-evento)</li>
+                    <li>Soporte prioritario el día del evento</li>
+                  </ul>
+                </div>
+                <a href="https://wa.me/593967303778?text=Hola%2C%20me%20interesa%20el%20paquete%20Dominio%20Propio%20.com%20%2B%20VIP%20(%24169)." class="btn-outline" data-plan="Dominio Propio VIP ($169)" data-wa-link="Hola, me interesa el paquete Dominio Propio .com + VIP ($169).">
+                  Consultar VIP ($169)
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- WEDDING PLANNERS B2B -->
+    <!-- SECCIÓN 4: WEDDING PLANNERS B2B — 3D PARTNER CARD -->
     <section id="planners" class="section soft-bg">
-      <div class="wrap planner-box">
-        <div>
-          <p class="eyebrow">Alianzas B2B · Marca Blanca</p>
-          <h2 class="sec-title">¿Eres Wedding Planner o salón de eventos?</h2>
-          <p class="lead">
-            Ofrece invitaciones digitales con check-in QR bajo tu propia marca por <strong>$89/evento Marca Blanca</strong> o recibe <strong>20% de comisión</strong> por cada pareja referida. Nosotros operamos el 100% técnico.
-          </p>
-        </div>
-        <div>
-          <a href="https://wa.me/593967303778?text=Hola%2C%20soy%20wedding%20planner%20y%20quiero%20informaci%C3%B3n%20sobre%20la%20tarifa%20Marca%20Blanca%20(%2489%2Fevento)%20o%2020%25%20comisi%C3%B3n." class="btn-solid" data-plan="Convenio Planners" data-wa-link="Hola, soy wedding planner y quiero información sobre la tarifa Marca Blanca ($89/evento) o 20% comisión.">
-            Solicitar convenio B2B
-          </a>
+      <div class="wrap">
+        <div class="atelier-tilt-wrap" data-atelier-tilt>
+          <article class="planner-card-3d">
+            <div class="pack-fx" aria-hidden="true"></div>
+            <div class="planner-card-inner">
+              <div class="planner-top-row">
+                <div>
+                  <p class="eyebrow">Alianzas B2B · Programa Partners</p>
+                  <h2 class="sec-title">¿Eres Wedding Planner o salón de eventos?</h2>
+                  <p class="lead">
+                    Eleva tus producciones con invitaciones editoriales y check-in QR bajo tu propia marca. Nosotros operamos el 100% técnico.
+                  </p>
+                </div>
+                <span class="planner-float-badge">$89 Marca Blanca · 20% Comisión</span>
+              </div>
+
+              <div class="planner-perks">
+                <div class="planner-perk">
+                  <strong>100% Marca Blanca</strong>
+                  <span>Cero logos de Kora Atelier ni créditos visibles; enlaces y panel bajo el nombre de tu agencia.</span>
+                </div>
+                <div class="planner-perk">
+                  <strong>Margen claro a elegir</strong>
+                  <span>Tarifa fija de $89/evento para vender con tu propio margen o 20% de comisión por pareja referida.</span>
+                </div>
+                <div class="planner-perk">
+                  <strong>Demo neutra + entrega 48h</strong>
+                  <span>Muestra sin branding para tus reuniones con novios y soporte prioritario para hostess en puerta.</span>
+                </div>
+              </div>
+
+              <div class="planner-cta-row">
+                <a href="https://wa.me/593967303778?text=Hola%2C%20soy%20wedding%20planner%20y%20quiero%20recibir%20la%20demo%20neutra%20y%20la%20tarifa%20B2B%20(%2489%2Fevento%20o%2020%25%20comisi%C3%B3n)." class="btn-gold" data-plan="Convenio Planners" data-wa-link="Hola, soy wedding planner y quiero recibir la demo neutra y la tarifa B2B ($89/evento o 20% comisión).">
+                  Recibir demo neutra y tarifa B2B
+                </a>
+                <span class="planner-cta-note">Respuesta directa · Sin mínimos mensuales</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- SECCIÓN 5: PREGUNTAS FRECUENTES ELEVADAS -->
     <section id="faq" class="section border-top">
       <div class="wrap faq-grid">
         <div>
           <p class="eyebrow">Preguntas frecuentes</p>
-          <h2 class="sec-title">Resolvemos tus dudas antes de reservar.</h2>
+          <h2 class="sec-title">Resolvemos tus dudas antes de <em>reservar</em>.</h2>
         </div>
         <div class="faq-items">
           <details open>
-            <summary>¿Qué pasa si en la hacienda hay poca señal para escanear el QR?</summary>
-            <p>El escáner web es ultra ligero y funciona con datos móviles básicos; además puedes descargar tu lista de confirmados y mesas en 1 clic como respaldo.</p>
+            <summary>¿Qué pasa si en la hacienda no hay señal para escanear el QR?</summary>
+            <p>El escáner web es ultra ligero con datos básicos y además puedes descargar tu lista de invitados y mesas en 1 clic para usarla 100% sin internet como respaldo.</p>
           </details>
           <details>
-            <summary>¿Hay límite de invitados o envíos?</summary>
-            <p>No. Puedes compartir tu invitación por WhatsApp a todos tus invitados y asignar cupos individuales desde tu panel.</p>
+            <summary>¿Y si mis tíos o abuelos no saben confirmar o pierden el QR?</summary>
+            <p>Confirmar toma 1 solo toque sin descargar apps ni crear cuentas. Y el día del evento, en la entrada también pueden buscar al invitado por apellido en 2 segundos si olvidó su teléfono.</p>
           </details>
           <details>
-            <summary>¿Puedo cambiar horarios o mesas después de publicada?</summary>
-            <p>Sí. Puedes actualizar horarios, ubicaciones o lista de invitados al instante sin reimprimir nada.</p>
+            <summary>¿Puedo cambiar horarios, mesas o invitados después de publicada?</summary>
+            <p>Sí, sin costo adicional. Actualizas horarios, ubicaciones o lista de invitados al instante sin volver a imprimir nada.</p>
           </details>
           <details>
-            <summary>¿Cómo se realiza el pago?</summary>
-            <p>50% para iniciar el diseño y 50% al aprobar tu invitación lista para enviar.</p>
+            <summary>¿Cómo funciona el pago 50/50?</summary>
+            <p>Reservas tu fecha con el 50% al iniciar. En 48–72 horas pruebas tu invitación real en tu propio celular y solo pagas el 50% restante cuando apruebas el resultado final.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <section id="contacto" class="section border-top">
-      <div class="wrap center-cta">
-        <p class="eyebrow">Entrega en 48–72 horas</p>
-        <h2 class="sec-title">Separa tu fecha hoy y sorprende a tus invitados.</h2>
-        <div class="hero-btns" style="justify-content:center;">
-          <a href="https://wa.me/593967303778?text=Hola%2C%20quiero%20cotizar%20una%20invitaci%C3%B3n%20digital%20con%20QR%20en%20Kora%20Atelier." class="btn-solid" data-plan="CTA Final Eventos" data-wa-link="Hola, quiero cotizar una invitación digital con QR en Kora Atelier.">
-            Cotizar mi fecha por WhatsApp
-          </a>
-          <a href="https://demo.nexokora.com/i/vip-sofia-alejandro?demo=1" target="_blank" rel="noopener noreferrer" class="btn-outline">
-            Abrir demo interactiva &nearr;
-          </a>
+    <!-- SECCIÓN 6: TARJETA 3D DE CIERRE (#contacto) -->
+    <section id="contacto" class="section border-top" style="perspective:1200px;">
+      <div class="wrap">
+        <div class="closing-card-3d" data-scroll-3d>
+          <div class="closing-card-inner">
+            <span class="closing-seal-chip">Entrega en 48–72 horas</span>
+            <h2 class="sec-title">Haz que tu gran día <em>emocione</em> desde que abren el sobre.</h2>
+            <div class="hero-btns">
+              <a href="https://wa.me/593967303778?text=Hola%2C%20quiero%20separar%20mi%20fecha%20en%20Kora%20Atelier%20para%20una%20invitaci%C3%B3n%20digital%20con%20QR." class="btn-solid" data-plan="CTA Final Eventos" data-wa-link="Hola, quiero separar mi fecha en Kora Atelier para una invitación digital con QR.">
+                Separar mi fecha por WhatsApp
+              </a>
+              <a href="https://demo.nexokora.com/i/vip-sofia-alejandro?demo=1" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                Abrir demo interactiva &nearr;
+              </a>
+            </div>
+            <p class="closing-micro">Te respondemos en minutos · Pago 50/50 al aprobar tu prueba en celular</p>
+          </div>
         </div>
       </div>
     </section>

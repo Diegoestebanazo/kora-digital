@@ -5,27 +5,33 @@ const EVENTOS_CONFIG = {
 const COLLECTIONS = {
   boda: {
     cls: "theme-boda",
-    kicker: "BODA EDITORIAL · COLECCIÓN ATELIER",
-    names: "Mateo <em>&amp;</em> Camila",
+    kicker: "BODA EDITORIAL · ATELIER",
+    names: "Mateo & Camila",
     date: "18 · OCTUBRE · 2027",
     seal: "M&C",
-    place: "Hacienda San Rafael · 16:30"
+    place: "Hacienda San Rafael · 16:30",
+    guest: "Familia Mendoza",
+    status: "2 cupos confirmados · Mesa 04"
   },
   xv: {
     cls: "theme-xv",
     kicker: "MIS QUINCE AÑOS · ROSE NOIR",
-    names: "Valentina <em>XV</em>",
+    names: "Valentina XV",
     date: "24 · JULIO · 2027",
     seal: "V·XV",
-    place: "Salón Cristal · 19:00"
+    place: "Salón Cristal · 19:00",
+    guest: "Camila & Amigas",
+    status: "3 cupos confirmados · VIP"
   },
   gala: {
     cls: "theme-gala",
     kicker: "GALA CORPORATIVA · NOIR GOLD",
-    names: "Cumbre <em>Andina</em>",
+    names: "Cumbre Andina",
     date: "12 · NOVIEMBRE · 2027",
     seal: "CA",
-    place: "Centro de Convenciones · 18:00"
+    place: "Centro de Convenciones · 18:00",
+    guest: "Invitado Especial",
+    status: "Pase VIP validado · Mesa 01"
   }
 };
 
@@ -82,33 +88,154 @@ document.addEventListener("DOMContentLoaded", () => {
     waFloat.classList.add("is-visible");
   }
 
-  // Selector minimalista de 3 estilos en el iPhone preview
-  const screen = document.getElementById("iphone-screen");
+  // 3D Smooth Lerp on Hero iPhone (static hit-area = zero edge jitter)
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hitArea = document.getElementById("atelier-3d-hitarea");
+  const rig = document.getElementById("atelier-3d-rig");
+  if (hitArea && rig && !prefersReduced) {
+    let tx = 4;
+    let ty = -7;
+    let cx = 4;
+    let cy = -7;
+    let inside = false;
+    const t0 = performance.now();
+
+    if (window.matchMedia("(pointer: fine)").matches) {
+      hitArea.addEventListener("pointerenter", () => { inside = true; });
+      hitArea.addEventListener("pointermove", (e) => {
+        const r = hitArea.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        ty = nx * 18;
+        tx = -ny * 12;
+      });
+      hitArea.addEventListener("pointerleave", () => { inside = false; });
+    }
+
+    const tick = (now) => {
+      const t = (now - t0) * 0.001;
+      if (!inside) {
+        tx = 4 + Math.sin(t * 1.05) * 2.2;
+        ty = -6.5 + Math.cos(t * 0.8) * 3.2;
+      }
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      const fy = Math.sin(t * 1.15) * 6.5;
+      rig.style.transform = `translate3d(0, ${fy.toFixed(2)}px, 0) rotateX(${cx.toFixed(2)}deg) rotateY(${cy.toFixed(2)}deg)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // Selector de 3 colecciones en la Suite 3D (sin parpadeos bruscos)
   const kickerEl = document.getElementById("preview-kicker");
   const namesEl = document.getElementById("preview-names");
   const dateEl = document.getElementById("preview-date");
   const sealEl = document.getElementById("preview-seal");
   const placeEl = document.getElementById("preview-place");
+  const guestEl = document.getElementById("pass-guest");
+  const statusEl = document.getElementById("pass-status");
+
+  const applyCollection = (key, userInitiated) => {
+    const item = COLLECTIONS[key];
+    if (!item || !rig) return;
+
+    document.querySelectorAll(".style-btn").forEach((b) => {
+      const active = b.getAttribute("data-theme") === key;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+
+    rig.className = `stationery-rig ${item.cls}`;
+    if (kickerEl) kickerEl.textContent = item.kicker;
+    if (namesEl) namesEl.textContent = item.names;
+    if (dateEl) dateEl.textContent = item.date;
+    if (sealEl) sealEl.textContent = item.seal;
+    if (placeEl) placeEl.textContent = item.place;
+    if (guestEl) guestEl.textContent = item.guest;
+    if (statusEl) statusEl.textContent = item.status;
+
+    if (userInitiated) trackEvent("demo_theme_change", key);
+  };
 
   document.querySelectorAll(".style-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const key = btn.getAttribute("data-theme");
-      const item = COLLECTIONS[key];
-      if (!item || !screen) return;
+      applyCollection(btn.getAttribute("data-theme"), true);
+    });
+  });
 
-      document.querySelectorAll(".style-btn").forEach((b) => {
+  applyCollection("boda", false);
+
+  // 60FPS Scroll-Driven 3D Choreography for Section 2 showcases
+  const scroll3DEls = document.querySelectorAll("[data-scroll-3d]");
+  if (scroll3DEls.length > 0 && !prefersReduced) {
+    let ticking = false;
+    const updateScroll3D = () => {
+      ticking = false;
+      const vh = window.innerHeight || 800;
+      scroll3DEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height * 0.5;
+        const raw = (vh * 0.5 - center) / (vh * 0.65);
+        const p = Math.max(-1, Math.min(1, raw));
+        const absFocus = Math.max(0, 1 - Math.abs(p));
+        el.style.setProperty("--scroll-p", p.toFixed(3));
+        el.style.setProperty("--scroll-abs", absFocus.toFixed(3));
+      });
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScroll3D);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateScroll3D();
+  }
+
+  // Smooth zero-jitter 3D tilt + specular champagne glint on Couture Rate Cards
+  if (!prefersReduced && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll("[data-atelier-tilt]").forEach((wrap) => {
+      const card = wrap.firstElementChild;
+      if (!card) return;
+      wrap.addEventListener("pointermove", (e) => {
+        const r = wrap.getBoundingClientRect();
+        const px = ((e.clientX - r.left) / r.width) * 100;
+        const py = ((e.clientY - r.top) / r.height) * 100;
+        const x = px / 100 - 0.5;
+        const y = py / 100 - 0.5;
+        card.style.setProperty("--mx", `${px.toFixed(1)}%`);
+        card.style.setProperty("--my", `${py.toFixed(1)}%`);
+        card.style.transform = `rotateX(${(-y * 4.5).toFixed(2)}deg) rotateY(${(x * 4.5).toFixed(2)}deg) translateY(-4px)`;
+      });
+      wrap.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+
+  // Toggle Pago total / Reserva 50% en #paquetes
+  const payBtns = document.querySelectorAll("[data-pay-mode]");
+  const priceEls = document.querySelectorAll("[data-price-full]");
+  const suffixEls = document.querySelectorAll("[data-price-suffix]");
+
+  payBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.getAttribute("data-pay-mode");
+      payBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle("active", active);
         b.setAttribute("aria-selected", String(active));
       });
-
-      screen.className = `iphone-screen ${item.cls}`;
-      if (kickerEl) kickerEl.textContent = item.kicker;
-      if (namesEl) namesEl.innerHTML = item.names;
-      if (dateEl) dateEl.textContent = item.date;
-      if (sealEl) sealEl.textContent = item.seal;
-      if (placeEl) placeEl.textContent = item.place;
-      trackEvent("demo_theme_change", key);
+      priceEls.forEach((el) => {
+        el.textContent = mode === "deposit" ? el.getAttribute("data-price-deposit") : el.getAttribute("data-price-full");
+      });
+      suffixEls.forEach((el) => {
+        el.textContent = mode === "deposit" ? "para iniciar hoy (50%)" : "pago único";
+      });
     });
   });
 
